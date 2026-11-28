@@ -1,0 +1,156 @@
+{
+  "snapshot": "v0.2.0-public",
+  "date": "2026-11-28",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 54,
+      "sha256": "49d06d8d6c91f236f157648015a94f0adc4fd95f212ff50c8bce6941502e222e"
+    },
+    {
+      "path": "data/sample-case.json",
+      "bytes": 2088,
+      "sha256": "000435f77a95d7ff29a62d14b9a319a76aceb5a5343063b357b639f3df428b5b"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 12929,
+      "sha256": "73f7c70c3c82b0ccf1dc6c7d329e54c616bb169f5f2338fdeb3c872828c3df6c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 415,
+      "sha256": "285bffdbf94431871400400a228d88376a32b0f7a5f730f5aa964cb9aa7eca58"
+    },
+    {
+      "path": "README.md",
+      "bytes": 944,
+      "sha256": "826722c2fd7ca06c030b288654111e7fdf548bc39c8cb402d5479ea9c8a04d06"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "bytes": 7744,
+      "sha256": "d47b88817c17d420a8c184b182c62553e967873703a1a090c2f56106595328f5"
+    },
+    {
+      "path": "scripts/check-v2.mjs",
+      "bytes": 4726,
+      "sha256": "faa186a4547290c859629af0bbd454468d38f12d92bf5e816c8bf8c0715a385d"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "bytes": 2243,
+      "sha256": "9d59bca89631e2ca0f35e2b59acd448f83076af3fbfb5b1fbf0c9fb5b93f5faf"
+    },
+    {
+      "path": "web/.reform.qoder.site.bak",
+      "bytes": 155715,
+      "sha256": "b4ca2cc0c348139e0ff44b9cb9e933c332d5bfa2ef67e7574ab42ac593693e34"
+    },
+    {
+      "path": "web/.归塑 ReForm · 循环材料再设计平台.qoder.site",
+      "bytes": 78035,
+      "sha256": "b7e5e123652af8b85e428ed166f53961e0e23d39c46cc5e4f7dfa8ac3c5dc02c"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 42530,
+      "sha256": "ce67a6308fddd10bd8324a202c0b5564c19625e9498eeb06b6e35e929c0fd941"
+    },
+    {
+      "path": "web/assets/diagram/architecture.svg",
+      "bytes": 4867,
+      "sha256": "b80846589f07d1db388c45471fb8c52d1c2b993d1e6bb5d00101a26b18bc13f4"
+    },
+    {
+      "path": "web/assets/diagram/data-moat.svg",
+      "bytes": 4745,
+      "sha256": "1bff45c1242eb090521a8773335fe1331da54ad63785ec7693cad35ac96ebbe3"
+    },
+    {
+      "path": "web/assets/diagram/engine-io.svg",
+      "bytes": 9438,
+      "sha256": "e5cb40cf714fe7318aa22ac231f43c28758f0a946f503808a4702849063ba43b"
+    },
+    {
+      "path": "web/assets/diagram/env-method.svg",
+      "bytes": 5744,
+      "sha256": "46515580dfc50df0cbbfcbe8a8edf8ae202ae55883228670690715eb1ea02765"
+    },
+    {
+      "path": "web/assets/diagram/flow-pipeline.svg",
+      "bytes": 6112,
+      "sha256": "dd1629b8922300f458fde44f62d23783b8c2091b019fedf2f7db35a92b59adf6"
+    },
+    {
+      "path": "web/assets/diagram/gap-logic.svg",
+      "bytes": 4814,
+      "sha256": "b7d515702c6f36bb1f6f16029908d2b2a42c0de85104791889eb32d5164304ca"
+    },
+    {
+      "path": "web/assets/diagram/roadmap.svg",
+      "bytes": 6111,
+      "sha256": "69523a92d215494f17830cfc51cee2d695bd81c19d9771f62bb04c3d922a624e"
+    },
+    {
+      "path": "web/assets/favicon.svg",
+      "bytes": 582,
+      "sha256": "ac74d790906646cbaf01ccecbc27caedaddac588c35fdd7b6faf61584160973f"
+    },
+    {
+      "path": "web/assets/img/assembly-preview.jpg",
+      "bytes": 117322,
+      "sha256": "ec7f7e32140fb051f431476450edb63ee763158acd42051753fb8e70013f1053"
+    },
+    {
+      "path": "web/assets/img/design-studio.jpg",
+      "bytes": 52127,
+      "sha256": "e8b7bf9a5b9b16e04ca56e15caa28d9cc3b82470c04b89045d8f4b0046914ded"
+    },
+    {
+      "path": "web/assets/img/hero-loop.jpg",
+      "bytes": 196579,
+      "sha256": "43a6acb4a03956a71fb3498245c2ca7fe85a52115a9b66db03cd6a1f2c3a7d62"
+    },
+    {
+      "path": "web/assets/img/material-inventory.jpg",
+      "bytes": 98526,
+      "sha256": "5a1197db3dca74079fecfb8af426deaee106c9377cb1158e8427973a043eddfb"
+    },
+    {
+      "path": "web/assets/img/product-archive.jpg",
+      "bytes": 84857,
+      "sha256": "f40496a1deec8cbd1b8769d6a8bf7058032a03a97a6a94105ab0cbec017b6249"
+    },
+    {
+      "path": "web/assets/video/poster.jpg",
+      "bytes": 175655,
+      "sha256": "a711f3aa01c6b1368250532ba5d748ac523c1b80e722b89d72553ee277d0df30"
+    },
+    {
+      "path": "web/assets/video/reform-demo.mp4",
+      "bytes": 1757675,
+      "sha256": "7aaa7e01ee9180f7e9bbf1fd96cc653b5d2ceea8a16901a3135ced38053929f3"
+    },
+    {
+      "path": "web/data/sample-case.js",
+      "bytes": 2686,
+      "sha256": "9083b70e272d7869f782dd2a3b07dbb6e6b771abbefa0975406f367f0fdf7b6f"
+    },
+    {
+      "path": "web/data/sample-case.json",
+      "bytes": 2552,
+      "sha256": "86d845c302d311c0182a1f8cb3e4c60bf37b727f24504d142f59bfb98167b1f0"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 58188,
+      "sha256": "8c208e445d8f4d6ce73c7ba94388aa93ddf8b6b979b0b1e55a186bbbb7bff206"
+    },
+    {
+      "path": "web/styles.css",
+      "bytes": 38285,
+      "sha256": "472b14b28bf82e7e8cef25c070ffc52f0d54425554633757eabe1ba0149c43b0"
+    }
+  ]
+}
