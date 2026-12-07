@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="在回声岛工作台，给退役旧物分配新角色，比较声光款与静光款，沿装配步骤留下再造档案。">
+<title>回声岛工作台 · 归塑 ReForm</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="workbench.css">
+<script src="app.js" defer></script>
+</head>
+<body class="workbench-page">
+<a class="wb-skip" href="#case">跳至工作台</a>
+<header class="wb-top">
+  <div class="wb-frame wb-nav">
+    <a class="wb-brand" href="../index.html"><strong>归塑 ReForm</strong></a>
+    <nav aria-label="主导航">
+      <a href="../materials.html">材料</a><a href="../design.html">设计</a><a href="../manufacture.html">制造</a><a href="../cases.html">案例</a>
+    </nav>
+    <a class="wb-nav-current" href="./index.html" aria-current="page">工作台</a>
+  </div>
+</header>
+<main id="case" class="wb-frame" tabindex="-1">
+  <header class="wb-intro">
+    <div>
+      <p class="wb-overline">ECHO ISLE / WORKBENCH</p>
+      <h1>给旧物排一场新演出。</h1>
+      <p class="wb-deck">唱片托盘、旧镜头和一圈灯带已经就位。手上有六枚连接件：你会再找两枚做声光款，还是让音响留给下一次修复，先做一座静光岛？</p>
+    </div>
+    <dl class="wb-meta">
+      <div><dt>案例</dt><dd id="meta-title">回声岛 Echo Isle</dd></div>
+      <div><dt>案例状态</dt><dd id="meta-status">概念案例</dd></div>
+      <div><dt>数据版本</dt><dd id="meta-revision">—</dd></div>
+    </dl>
+  </header>
+
+  <noscript><p class="wb-fatal">开启 JavaScript 后，即可调整材料数量、比较两款回声岛。</p></noscript>
+  <p id="wb-load-error" class="wb-fatal" role="alert" hidden></p>
+
+  <div class="case-presets" aria-label="案例情景">
+    <span class="wb-overline">试试两种走法</span>
+    <button type="button" class="btn btn-ghost btn-sm" data-scenario="initial">恢复初始库存</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-scenario="complete">补入 2 枚连接件</button>
+    <a href="#step-3" class="btn btn-ghost btn-sm">比较两种方案</a>
+    <p id="case-feedback" class="case-feedback" role="status">这一轮取舍会保存在当前标签页。</p>
+  </div>
+
+  <div class="case-layout">
+    <nav class="step-rail" aria-label="案例步骤导航">
+      <ol id="step-rail">
+        <li><a href="#step-1" class="rail-link"><span class="rail-num">01</span>材料护照</a></li>
+        <li><a href="#step-2" class="rail-link"><span class="rail-num">02</span>修改库存</a></li>
+        <li><a href="#step-3" class="rail-link"><span class="rail-num">03</span>方案与缺口</a></li>
+        <li><a href="#step-4" class="rail-link"><span class="rail-num">04</span>装配预演</a></li>
+        <li><a href="#step-5" class="rail-link"><span class="rail-num">05</span>档案导出</a></li>
+      </ol>
+    </nav>
+    <div class="step-panels">
+
+
+        <!-- STEP 1 -->
+        <section class="panel" id="step-1" aria-labelledby="s1-title">
+          <div class="panel-head">
+            <h3 id="s1-title"><span class="num-badge">1</span> 看见旧物的下一份工作</h3>
+            <p class="panel-desc">同一件旧物，旧身份和新用途都写进护照。这里的尺寸、重量和数量是概念设计用的示例值。</p>
+          </div>
+          <div class="passport-grid" id="passport-list"></div>
+          <details class="callout wb-disclosure">
+            <summary class="callout-title">做实物之前，还要补哪些记录？</summary>
+            <ul>
+              <li>拍下旧物原貌，把可留用的部件编号，记录每个零件从哪来。</li>
+              <li>在接触真实材料后，补上尺寸、称重和需要复核的状态。</li>
+              <li>旧镜头负责造型。灯带与音响进入试制前，分别确认供电、温升和部件状态。</li>
+            </ul>
+          </details>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="panel" id="step-2" hidden aria-labelledby="s2-title">
+          <div class="panel-head">
+            <h3 id="s2-title"><span class="num-badge">2</span> 手边有什么？</h3>
+            <p class="panel-desc">试着多放一卷灯带、少留一只音响，或者直接改连接件数量。两款方案会跟着这批旧物一起更新。</p>
+          </div>
+          <div class="inv-layout">
+            <div class="inv-controls">
+              <table class="inv-table">
+                <caption class="sr-only">示例材料库存调节表</caption>
+                <thead>
+                  <tr><th scope="col">材料</th><th scope="col">类别</th><th scope="col">单件演示重量</th><th scope="col">可用数量</th></tr>
+                </thead>
+                <tbody id="inventory-rows"></tbody>
+                <tfoot>
+                  <tr><th scope="row" colspan="2">合计</th><td id="inv-mass-total">—</td><td id="inv-qty-total">—</td></tr>
+                </tfoot>
+              </table>
+              <div class="inv-actions">
+                <button type="button" class="btn btn-ghost" id="reset-case">重置为初始案例</button>
+                <p class="micro-note" id="storage-note">本标签页内自动保存，刷新后可继续。关闭标签页前请导出档案。</p>
+              </div>
+            </div>
+            <aside class="live-summary" aria-live="polite" aria-atomic="true">
+              <p class="micro-label">这批旧物的现状</p>
+              <dl class="summary-list">
+                <div><dt>可用材料总量</dt><dd id="sum-qty">—</dd></div>
+                <div><dt>库存重量（示例）</dt><dd id="sum-mass">—</dd></div>
+                <div><dt>数量齐套方案</dt><dd id="sum-feasible">—</dd></div>
+                <div><dt>所选方案缺口</dt><dd id="sum-gap">—</dd></div>
+              </dl>
+              <p class="micro-note">缺口 = <span lang="en">max(0, 方案需求 − 当前库存)</span>，逐条材料计算后求和。</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="panel" id="step-3" hidden aria-labelledby="s3-title">
+          <div class="panel-head">
+            <h3 id="s3-title"><span class="num-badge">3</span> 留一点声音，还是只留光？</h3>
+            <p class="panel-desc">声光款把旧音响和毛绒留在一起。静光款把毛绒挪到底座边，音响可以留待下一次修复。</p>
+          </div>
+          <div class="plan-grid" id="plan-list"></div>
+          <div class="callout callout-slim">
+            <p>这里按件数检查齐套。真实制作还要核对旧零件配合、散热和稳定性。</p>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="panel" id="step-4" hidden aria-labelledby="s4-title">
+          <div class="panel-head">
+            <h3 id="s4-title"><span class="num-badge">4</span> 让回声岛慢慢成形。</h3>
+            <p class="panel-desc">从唱片托盘开始，一步一步看镜头、光环、毛绒和音响落在哪里。</p>
+          </div>
+          <div class="asm-layout">
+            <figure class="asm-stage">
+              <svg viewBox="0 0 420 300" role="img" aria-labelledby="asm-svg-title asm-svg-desc" id="asm-svg">
+                <title id="asm-svg-title">装配示意预演图</title>
+                <desc id="asm-svg-desc">回声岛的唱片托盘、弧形支撑、镜头、光环和织物部件随步骤依次出现。</desc>
+                <rect width="420" height="300" rx="14" class="drawing-surface"/>
+                <text x="22" y="34" class="asm-text">回声岛 / 等待装配步骤</text>
+              </svg>
+              <figcaption>结构示意。<a class="figure-link" href="../manufacture.html">看可旋转的三维拆解</a></figcaption>
+            </figure>
+            <div class="asm-side">
+              <ol class="asm-steps" id="asm-steps"></ol>
+              <div class="asm-controls">
+                <button type="button" class="btn btn-ghost btn-sm" id="asm-prev">上一装配步</button>
+                <button type="button" class="btn btn-primary btn-sm" id="asm-next">下一装配步</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="asm-play" aria-pressed="false">自动播放</button>
+              </div>
+              <div class="asm-progress" role="group" aria-label="装配进度">
+                <div class="progress-bar"><span id="asm-progress" style="transform:scaleX(0)"></span></div>
+                <p class="micro-note" id="asm-progress-text">步骤 0 / 5</p>
+              </div>
+              <div class="asm-detail" id="asm-detail" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="panel" id="step-5" hidden aria-labelledby="s5-title">
+          <div class="panel-head">
+            <h3 id="s5-title"><span class="num-badge">5</span> 把这次取舍写下来。</h3>
+            <p class="panel-desc">选了哪一款，用了哪些旧物，哪一处还得补件。把屏幕上的这轮设计带走，给下一次实物试制留个起点。</p>
+          </div>
+          <div id="archive-summary" class="archive-summary"></div><details class="change-history" open><summary>回看这轮设计的取舍</summary><ol id="revision-list"></ol></details><div class="export-layout">
+            <div class="export-actions">
+              <button type="button" class="btn btn-primary" id="export-json">下载案例档案 JSON</button>
+              <button type="button" class="btn btn-ghost" id="export-html">下载可打印档案 HTML</button>
+              <p class="micro-note" id="export-check" role="status">下载时会用当前库存和方案生成一份新档案。</p>
+            </div>
+            <details class="code-block code-compact"><summary>查看完整档案数据</summary>
+              <p class="code-label">导出内容预览 <span class="badge badge-demo">示例演示</span></p>
+              <pre><code id="export-preview">// 等待载入当前状态…</code></pre>
+            </details>
+          </div>
+        </section>
+
+
+    </div>
+  </div>
+
+  <details class="wb-code" id="code">
+    <summary><span>运行数据与计算规则</span><span class="wb-overline">JSON / JAVASCRIPT</span></summary>
+    <div class="tablist" role="tablist" aria-label="代码展示区切换">
+      <button type="button" role="tab" id="tab-passport" class="tab" aria-selected="true" aria-controls="pane-passport">材料护照 JSON</button>
+      <button type="button" role="tab" id="tab-gap" class="tab" aria-selected="false" aria-controls="pane-gap" tabindex="-1">库存缺口函数</button>
+    </div>
+    <section role="tabpanel" id="pane-passport" class="tab-pane" aria-labelledby="tab-passport" tabindex="0">
+      <div class="code-block">
+        <p class="code-label">运行时加载的示例材料记录及其当前数量</p>
+        <pre tabindex="0" aria-label="材料护照代码"><code id="code-passport">等待载入示例数据</code></pre>
+      </div>
+    </section>
+    <section role="tabpanel" id="pane-gap" class="tab-pane" aria-labelledby="tab-gap" tabindex="0" hidden>
+      <div class="code-block">
+        <p class="code-label">工作台使用的运行时函数</p>
+        <pre tabindex="0" aria-label="库存缺口代码"><code id="code-gap">等待载入运行时代码</code></pre>
+      </div>
+      <p class="micro-note" id="code-rule"></p>
+    </section>
+  </details>
+</main>
+<footer class="wb-footer">
+  <div class="wb-frame"><a class="wb-brand" href="../index.html"><strong>归塑 ReForm</strong></a><p>让物的下一次用途有据可查。</p><a href="../cases.html">查看产品案例</a></div>
+</footer>
+</body>
+</html>
